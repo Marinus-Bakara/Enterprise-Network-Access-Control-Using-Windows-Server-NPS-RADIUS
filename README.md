@@ -178,9 +178,14 @@ The role wizard separates selecting a role from selecting its role services. Rev
 **Why this matters:** NPS needs directory information to evaluate domain users and groups. Certificate services provide the trust infrastructure required for certificate-based server identity in protected EAP methods.
 
 Evidence:
-- `screenshots/03-select-server-roles.jpg`
-- `screenshots/05-add-roles-and-features.jpg`
-- `screenshots/09-certificate-authority-role.jpg`
+
+![03 Select Server Roles](screenshots/03-select-server-roles.jpg)
+
+
+![05 Add Roles And Features](screenshots/05-add-roles-and-features.jpg)
+
+
+![09 Certificate Authority Role](screenshots/09-certificate-authority-role.jpg)
 
 ### 6.2 Create Active Directory Organizational Units
 
@@ -193,8 +198,11 @@ The screenshots show the creation and resulting view of the OUs in Active Direct
 **Why this matters:** A structured directory is easier to administer and makes it clearer where departmental user accounts belong.
 
 Evidence:
-- `screenshots/19-create-organizational-units.jpg`
-- `screenshots/29-active-directory-organizational-units.jpg`
+
+![19 Create Organizational Units](screenshots/19-create-organizational-units.jpg)
+
+
+![29 Active Directory Organizational Units](screenshots/29-active-directory-organizational-units.jpg)
 
 ### 6.3 Create departmental security groups
 
@@ -212,8 +220,11 @@ Use Global scope for groups that contain users from the same domain and are used
 **Why this matters:** When an employee joins or leaves a department, an administrator can update group membership rather than rewriting the NPS policy.
 
 Evidence:
-- `screenshots/02-create-security-group.jpg`
-- `screenshots/04-add-domain-groups.jpg`
+
+![02 Create Security Group](screenshots/02-create-security-group.jpg)
+
+
+![04 Add Domain Groups](screenshots/04-add-domain-groups.jpg)
 
 ### 6.4 Install NPS
 
@@ -239,8 +250,11 @@ The supplied screenshot documents this registration action.
 **Why this matters:** Without the required directory permissions, NPS may not be able to retrieve the AD information needed to evaluate domain-user requests correctly.
 
 Evidence:
-- `screenshots/28-register-nps-in-active-directory.jpg`
-- `screenshots/30-authorize-nps-in-active-directory.jpg`
+
+![28 Register Nps In Active Directory](screenshots/28-register-nps-in-active-directory.jpg)
+
+
+![30 Authorize Nps In Active Directory](screenshots/30-authorize-nps-in-active-directory.jpg)
 
 ### 6.6 Verify the NPS service
 
@@ -261,7 +275,8 @@ Get-Service -Name IAS | Format-List Name, DisplayName, Status, StartType
 This verifies that the NPS service is running. It does not, by itself, prove that a RADIUS client has successfully authenticated a user.
 
 Evidence:
-- `screenshots/07-verify-nps-service.jpg`
+
+![07 Verify Nps Service](screenshots/07-verify-nps-service.jpg)
 
 ### 6.7 Add a RADIUS client in NPS
 
@@ -285,9 +300,14 @@ For a typical RADIUS deployment, allow the required traffic between the network 
 **Why this matters:** NPS uses the RADIUS client definition and shared secret to recognize and protect communication with the network access device.
 
 Evidence:
-- `screenshots/12-radius-client-configuration.jpg`
-- `screenshots/15-radius-client-created.jpg`
-- `screenshots/31-radius-client-vendor-settings.jpg`
+
+![12 Radius Client Configuration](screenshots/12-radius-client-configuration.jpg)
+
+
+![15 Radius Client Created](screenshots/15-radius-client-created.jpg)
+
+
+![31 Radius Client Vendor Settings](screenshots/31-radius-client-vendor-settings.jpg)
 
 ### 6.8 Install Active Directory Certificate Services
 
@@ -308,16 +328,35 @@ The private key is especially important: it protects the CA's signing capability
 **Why this matters:** A trusted CA can issue the server certificate used by NPS for PEAP. The certificate infrastructure is part of the trust chain between the client and the authentication server.
 
 Evidence:
-- `screenshots/01-adcs-configuration.jpg`
-- `screenshots/06-post-install-adcs-configuration.jpg`
-- `screenshots/13-adcs-installation-progress.jpg`
-- `screenshots/14-create-ca-private-key.jpg`
-- `screenshots/20-ca-cryptography-settings.jpg`
-- `screenshots/21-ca-database-locations.jpg`
-- `screenshots/22-ca-configuration-defaults.jpg`
-- `screenshots/24-enterprise-ca-configuration.jpg`
-- `screenshots/25-ca-configuration-summary.jpg`
-- `screenshots/26-ca-installation-complete.png`
+
+![01 Adcs Configuration](screenshots/01-adcs-configuration.jpg)
+
+
+![06 Post Install Adcs Configuration](screenshots/06-post-install-adcs-configuration.jpg)
+
+
+![13 Adcs Installation Progress](screenshots/13-adcs-installation-progress.jpg)
+
+
+![14 Create Ca Private Key](screenshots/14-create-ca-private-key.jpg)
+
+
+![20 Ca Cryptography Settings](screenshots/20-ca-cryptography-settings.jpg)
+
+
+![21 Ca Database Locations](screenshots/21-ca-database-locations.jpg)
+
+
+![22 Ca Configuration Defaults](screenshots/22-ca-configuration-defaults.jpg)
+
+
+![24 Enterprise Ca Configuration](screenshots/24-enterprise-ca-configuration.jpg)
+
+
+![25 Ca Configuration Summary](screenshots/25-ca-configuration-summary.jpg)
+
+
+![26 Ca Installation Complete](screenshots/26-ca-installation-complete.png)
 
 ### 6.9 Configure NPS authentication methods and PEAP
 
@@ -335,11 +374,20 @@ Do not disable certificate validation merely to make a test connect. That would 
 **Why this matters:** PEAP protects the inner authentication exchange inside a TLS tunnel. Correct certificate validation helps prevent a client from sending credentials to an untrusted or impersonated server.
 
 Evidence:
-- `screenshots/08-nps-authentication-settings.jpg`
-- `screenshots/10-configure-authentication-methods.jpg`
-- `screenshots/23-peap-eap-type.jpg`
-- `screenshots/32-select-peap-authentication.jpg`
-- `screenshots/33-peap-configuration.jpg`
+
+![08 Nps Authentication Settings](screenshots/08-nps-authentication-settings.jpg)
+
+
+![10 Configure Authentication Methods](screenshots/10-configure-authentication-methods.jpg)
+
+
+![23 Peap Eap Type](screenshots/23-peap-eap-type.jpg)
+
+
+![32 Select Peap Authentication](screenshots/32-select-peap-authentication.jpg)
+
+
+![33 Peap Configuration](screenshots/33-peap-configuration.jpg)
 
 ### 6.10 Configure departmental NPS network policies
 
@@ -361,15 +409,32 @@ For a policy that grants access to a department, the relevant group membership s
 The screenshots show policy configuration steps, but they do not prove that live requests from a network access device were successfully granted or denied.
 
 Evidence:
-- `screenshots/11-department-network-policies.jpg`
-- `screenshots/16-finance-network-policy.jpg`
-- `screenshots/17-network-policy-configuration.jpg`
-- `screenshots/18-nps-policy-management.jpg`
-- `screenshots/27-grant-network-access.jpg`
-- `screenshots/34-select-network-policy.jpg`
-- `screenshots/35-configure-network-policy-conditions.jpg`
-- `screenshots/36-configure-network-policy-settings.jpg`
-- `screenshots/38-nps-configuration-overview.jpg`
+
+![11 Department Network Policies](screenshots/11-department-network-policies.jpg)
+
+
+![16 Finance Network Policy](screenshots/16-finance-network-policy.jpg)
+
+
+![17 Network Policy Configuration](screenshots/17-network-policy-configuration.jpg)
+
+
+![18 Nps Policy Management](screenshots/18-nps-policy-management.jpg)
+
+
+![27 Grant Network Access](screenshots/27-grant-network-access.jpg)
+
+
+![34 Select Network Policy](screenshots/34-select-network-policy.jpg)
+
+
+![35 Configure Network Policy Conditions](screenshots/35-configure-network-policy-conditions.jpg)
+
+
+![36 Configure Network Policy Settings](screenshots/36-configure-network-policy-settings.jpg)
+
+
+![38 Nps Configuration Overview](screenshots/38-nps-configuration-overview.jpg)
 
 ---
 
